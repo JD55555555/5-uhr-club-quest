@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5-Uhr-Club Quest</title>
-<meta name="claude:search" content="Ein 30-Tage-Spiel nach dem Buch The 5 AM Club: Nach dem Start schaltet sich jeden Tag ein neuer Tag frei, mit Morgenroutine zum Abhaken, einer Mission und einer Notiz aus dem Buch zum Öffnen. Punkte, Level, Abzeichen und ein Adventskalender mit 24 Türchen. Habit-Tracker, Challenge, Gamification.">
+<meta name="claude:search" content="Ein 30-Tage-Spiel nach dem Buch The 5 AM Club: Nach dem Start schaltet sich jeden Tag ein neuer Tag frei, mit Morgenroutine zum Abhaken, einer Mission und einer Notiz aus dem Buch, gestaltet wie ein Adventskalender mit 30 Türchen ab dem 1. Januar. Punkte, Level und Abzeichen. Habit-Tracker, Challenge, Gamification.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--lil);outline
 <header class="hero"><div class="wrap">
 <div>
 <h1>5-Uhr-Club Quest</h1>
-<p>30 Tage, eine Stunde des Sieges pro Tag. Jeden Morgen öffnet sich ein neuer Tag.</p>
+<p>30 Türchen ab dem 1. Januar 2027. Jeden Morgen öffnet sich eins – mit Mission, Routine und einer Notiz aus dem Buch.</p>
 <div class="stats">
 <div class="stat"><b id="sLvl">–</b><span>Level</span></div>
 <div class="stat"><b id="sXp">0</b><span>Punkte</span></div>
@@ -59,18 +59,8 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--lil);outline
 </svg>
 </div></header>
 
-<style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .wrap{display:flex;gap:8px;padding-block:10px}
-.tab{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-</style>
-<nav class="tabs"><div class="wrap" role="tablist">
-<button class="tab" role="tab" id="tQ" aria-selected="true">30-Tage-Quest</button>
-<button class="tab" role="tab" id="tA" aria-selected="false">Adventskalender</button>
-</div></nav>
 
-<main id="vQ">
+<main>
 <style>
 .sec{padding:22px 0}
 .sec h2{font-size:24px;margin-bottom:4px}
@@ -85,31 +75,33 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--lil);outline
 .today b{font:700 18px Sora,sans-serif}
 .today span{color:var(--mute);font-size:14px;display:block}
 .go{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600}
-.week{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
-.wh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.wh h3{font-size:16px}
-.wh h3 em{font-style:normal;color:var(--lil)}
-.wh span{font-size:13px;color:var(--mute)}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.day{aspect-ratio:1/1.15;border-radius:12px;border:2px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
-.day b{font:700 17px Sora,sans-serif}
-.day small{font-size:11px;color:var(--mute);line-height:1.1}
-.day.lock{opacity:.5}
-.day.now{border-color:var(--sun);box-shadow:0 0 0 3px #ff6a3d33}
-.day.part{border-color:var(--sun2)}
-.day.full{background:linear-gradient(135deg,var(--sun),var(--sun2));border-color:transparent;color:#fff}
+.cal{background:linear-gradient(160deg,light-dark(#3d2a6b,#22173f),light-dark(#6a52b8,#3b2a6e));border-radius:22px;padding:14px;box-shadow:0 14px 34px light-dark(#6a52b844,#00000066)}
+.cal h3{color:#ffe2b8;font-size:20px;margin:2px 4px 10px}
+.doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:8px}
+@media(max-width:600px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.day{aspect-ratio:1;border-radius:12px;border:2px solid #ffffff40;background:var(--w);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;position:relative}
+.day.w{grid-column:span 2;aspect-ratio:auto}
+.day.t{grid-row:span 2;aspect-ratio:auto}
+.day b{font:800 24px Sora,sans-serif;line-height:1}
+.day small{font-size:11px;opacity:.85;line-height:1.1}
+.day.lock{filter:saturate(.55) brightness(.8)}
+.day.now{border-color:#ffe29a;box-shadow:0 0 0 3px #ffe29a88,0 0 18px #ffb23d}
+.day.open{background:#fff8ef;color:#2b1830;border-color:var(--w)}
+.day.open small{opacity:1;color:#7a6470}
+.day.full{background:linear-gradient(135deg,var(--sun),var(--sun2));color:#fff;border-color:#fff8}
 .day.full small{color:#fff}
-.day.miss{border-style:dashed}
-.day.sel{outline:3px solid var(--lil);outline-offset:2px}
+.day.sel{outline:3px solid #fff;outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 4px 2px;color:#f3e9ff;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:4px;background:var(--w);display:inline-block}
 </style>
 <section class="sec"><div class="wrap">
 <div id="startBox" class="start" hidden>
-<h2>Bereit für den 5-Uhr-Club?</h2>
-<p>Wenn du startest, ist heute Tag 1. Jeden Morgen schaltet sich der nächste Tag frei – mit Mission und einer Notiz aus deinen Buchnotizen.</p>
-<ol><li>Morgenroutine abhaken: 20 Min. Bewegen, Reflektieren, Wachsen</li><li>Mission des Tages erfüllen</li><li>Notiz des Tages öffnen und lesen</li><li>Abends Geräte aus, früh ins Bett</li></ol>
-<button class="big" id="startBtn">Quest starten</button>
+<h2 id="cdT"></h2>
+<p>Die Challenge startet am <b>Freitag, 1. Januar 2027</b>. Ab dann öffnet sich jeden Morgen ein Türchen – mit Mission, Morgenroutine und einer Notiz aus deinen Buchnotizen.</p>
+<ol><li>Morgenroutine abhaken: 20 Min. Bewegen, Reflektieren, Wachsen</li><li>Mission des Tages erfüllen</li><li>Notiz des Tages lesen</li><li>Abends Geräte aus, früh ins Bett</li></ol>
 </div>
-<div id="questBox" hidden>
+<div id="questBox">
 <div class="today"><div><b id="todayT"></b><span id="todayS"></span></div><button class="go" id="goToday">Zum heutigen Tag</button></div>
 <div id="path"></div>
 </div>
@@ -149,7 +141,7 @@ button:focus-visible,textarea:focus-visible{outline:3px solid var(--lil);outline
 textarea{width:100%;min-height:90px;border-radius:14px;border:2px solid var(--line);background:none;color:var(--ink);font:16px/1.5 Inter;padding:10px 12px;resize:vertical}
 .done{margin-top:12px;padding:12px;border-radius:14px;background:light-dark(#eaf8f1,#1f3a2e);color:var(--ok);font-weight:600;display:none}
 </style>
-<section class="sec" id="panelSec" hidden><div class="wrap">
+<section class="sec" id="panelSec"><div class="wrap">
 <div class="panel" id="panel">
 <div class="ph"><div><div class="tag" id="pPhase"></div><h2 id="pTitle">Tag 1</h2></div>
 <div class="nav"><button id="prev" aria-label="Vorheriger Tag">‹</button><button id="next" aria-label="Nächster Tag">›</button></div></div>
@@ -185,34 +177,6 @@ textarea{width:100%;min-height:90px;border-radius:14px;border:2px solid var(--li
 </div></section>
 </main>
 
-<main id="vA" hidden>
-<style>
-.adv{background:linear-gradient(180deg,light-dark(#7c1d1d,#3a0f12),light-dark(#5a1414,#240a0c));color:#fff3e6;padding:24px 0 30px}
-.adv h2{font-size:28px;color:#ffe2b8}
-.adv .sub{color:#f3c9b5}
-.doors{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
-@media(max-width:600px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.dr{aspect-ratio:1;border-radius:12px;border:2px solid #ffd58a66;background:light-dark(#9c2a22,#55161a);color:#ffe2b8;font:800 22px Sora,sans-serif;position:relative;transition:transform .3s}
-.dr.w{grid-column:span 2;aspect-ratio:2/1}
-.dr.g{background:light-dark(#1f6b45,#173d2a)}
-.dr.lock{opacity:.55}
-.dr.ok{border-color:#ffd58a}
-.dr.open{background:#ffe2b8;color:#7c1d1d;border-color:#ffe2b8}
-.dr.open::after{content:"geöffnet";position:absolute;bottom:4px;left:0;right:0;font:600 10px Inter}
-.dr.sel{outline:3px solid #fff;outline-offset:2px}
-.advcard{margin-top:16px;background:#fff8ef;color:#3a1410;border-radius:18px;padding:18px}
-.advcard .k{font-size:13px;font-weight:600;color:#b3261e}
-.advcard blockquote{margin:6px 0 10px;font:600 20px/1.3 Sora,sans-serif}
-.advcard p{margin:0;font-size:15px}
-.advcard p b{color:#1f6b45}
-</style>
-<section class="adv"><div class="wrap">
-<h2>Adventskalender</h2>
-<p class="sub">24 Türchen mit Gedanken aus deinen Notizen. Jedes öffnet sich an seinem Tag im Dezember.</p>
-<div class="doors" id="doors"></div>
-<div class="advcard" id="advcard" hidden></div>
-</div></section>
-</main>
 
 <style>
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -226,22 +190,23 @@ footer{padding:20px 0 40px;color:var(--mute);font-size:13px}
 <h2>Spielregeln</h2>
 <p class="sub">Nach der Goldenen Tafel und dem 66-Tage-Protokoll.</p>
 <div class="rules">
-<div class="rule"><b>Ein Tag pro Tag</b><p>Nach dem Start schaltet sich jeden Morgen der nächste Tag frei. Vergangene Tage kannst du noch nachtragen.</p></div>
+<div class="rule"><b>Ein Türchen pro Tag</b><p>Start ist am 1.1.2027. Jeden Morgen öffnet sich das nächste Türchen. Vergangene Tage kannst du noch nachtragen.</p></div>
 <div class="rule"><b>Jeden Tag 100 Punkte möglich</b><p>5 Routinepunkte à 10, Abendritual 10, Mission 30, Bonus 10. Ab 70 Punkten gilt der Tag als geschafft.</p></div>
 <div class="rule"><b>Wenn du aufgeben willst, mach weiter</b><p>Ein verpasster Tag ist kein Ende. Starte sofort wieder.</p></div>
 <div class="rule"><b>Nach Tag 30</b><p>Das Protokoll braucht mindestens 66 Tage. Tag 30 ist der Anfang der Integration.</p></div>
 </div>
 <button class="reset" id="reset">Spiel zurücksetzen</button>
-<div id="confirm" hidden style="margin-top:10px"><span>Wirklich alle Fortschritte und den Start löschen?</span> <button class="reset" id="yes">Ja, löschen</button> <button class="reset" id="no">Abbrechen</button></div>
+<div id="confirm" hidden style="margin-top:10px"><span>Wirklich alle Fortschritte löschen?</span> <button class="reset" id="yes">Ja, löschen</button> <button class="reset" id="no">Abbrechen</button></div>
 </div></section>
 <footer><div class="wrap">Basierend auf deinen Notizen zu „The 5 AM Club“ von Robin Sharma.<span id="saveInfo"></span></div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
+const START='2027-01-01';
 let S={days:{},sel:1,adv:{}};
 try{const L=JSON.parse(localStorage.getItem('q5uc')||'null');if(L&&L.days)S=L}catch(e){}
-S.days=S.days||{};S.adv=S.adv||{};S.notes=S.notes||{};
+S.days=S.days||{};S.notes=S.notes||{};S.start=START;delete S.adv;
 
 const TASKS=[
 {g:'Morgen',b:'Vor 5 Uhr aufgestanden',s:'Sofort aus dem Bett springen, bevor eine Ausrede kommt',xp:10,r:'soul'},
@@ -253,7 +218,7 @@ const TASKS=[
 {g:'Mission',b:'Mission erfüllt',s:'Die Aufgabe des Tages oben',xp:30,r:'m'},
 {g:'Bonus',b:'Freiwillige Unbequemlichkeit',s:'Kalt duschen, 5 Minuten länger, Extrameile …',xp:10,r:'mind'}];
 
-const PH=[[1,7,'Woche 1','Zerstörung','Alte Muster aufbrechen'],[8,14,'Woche 2','Fokus','Frei sein von Ablenkung'],[15,21,'Woche 3','Meisterhaftigkeit','Tiefe statt Oberflächlichkeit'],[22,28,'Woche 4','Balance','Druck × Auftanken'],[29,30,'Finale','Integration','Der Anfang von Tag 31–66']];
+const PH=[[1,7,'Woche 1','Zerstörung','Alte Muster aufbrechen','#c2410c'],[8,14,'Woche 2','Fokus','Frei sein von Ablenkung','#7c3aed'],[15,21,'Woche 3','Meisterhaftigkeit','Tiefe statt Oberflächlichkeit','#be185d'],[22,28,'Woche 4','Balance','Druck × Auftanken','#0f766e'],[29,30,'Finale','Integration','Der Anfang von Tag 31–66','#b45309']];
 
 const M=[
 ['Bereite deinen ersten Morgen vor','Stell einen echten Wecker auf, bring das Handy aus dem Schlafzimmer und leg die Trainingskleidung bereit.','soul','Bewahre niemals elektronische Geräte im Schlafzimmer auf.'],
@@ -318,31 +283,6 @@ const N=[
 ['Tägliches Aufschichten',['Es zählt viel mehr, was man täglich macht, als was man hin und wieder macht.','Kleine tägliche Verbesserungen bringen über lange Zeit überwältigende Ergebnisse.','66-Tage-Protokoll: 22 Tage Zerstörung, 22 Tage Installierung, 22 Tage Integration.']],
 ['Das Manifest',['Heute ist ein glorreicher Tag, und ich werde ihn auf hervorragende Weise verbringen.','Ich ersetze das Ich-kann-nicht durch das Ich-kann.','Das Morgen ist ein Bonus, kein Recht – verschiebe deine Gaben nicht auf später.','Gestalte deinen Morgen, und in deinem Leben wird alles möglich.']]];
 
-const ADV=[
-['Gestalte deinen Morgen, und in deinem Leben wird alles möglich.','Leg heute Abend deine Trainingskleidung bereit.'],
-['Die großen Siege werden in den Morgenstunden errungen, wenn keiner hinschaut.','Steh morgen 15 Minuten früher auf.'],
-['Die kleinste Umsetzung ist mehr wert als die kühnste Absicht.','Setz eine Idee, die du schon lange hast, heute in einem ersten Schritt um.'],
-['Alle Veränderungen sind am Anfang mühsam, im Verlauf chaotisch und am Ende großartig.','Schreib auf, welche Veränderung gerade mühsam ist – und mach weiter.'],
-['Opfer lieben Unterhaltung, Sieger lieben Bildung.','Tausch heute 20 Minuten Serie gegen 20 Minuten Buch.'],
-['Nicht auf die Größe des Hundes im Kampf kommt es an, sondern auf die Größe des Kampfes im Hund.','Nimm dir heute die Aufgabe vor, die dir am größten erscheint.'],
-['Vergleichen ist der Dieb der Freude.','Notiere drei Dinge, die du dieses Jahr geschafft hast.'],
-['Wer in der Ausbildung mehr schwitzt, muss im Krieg weniger bluten.','Trainiere heute 5 Minuten länger.'],
-['Führen bedeutet dienen.','Hilf heute jemandem, ohne etwas zu erwarten.'],
-['Das Äußere spiegelt stets das Innere wider.','Räum deinen Arbeitsplatz minimalistisch auf.'],
-['Ruhe ist der neue Luxus.','5 Minuten Stille nach dem Aufwachen, nur Atem.'],
-['Man muss die Wunde fühlen, um sie zu heilen.','Schreib eine Belastung ins Journal, bis ein Plan entsteht.'],
-['Druck ist ein Privileg.','Sieh eine stressige Aufgabe heute als Trainingseinheit.'],
-['Wachstum erfolgt in der Ruhephase.','Plane einen echten Erholungsabend ohne Technik.'],
-['Halbherzigkeit erreicht nicht die Majestät.','Mach eine Sache heute zu 100 % statt drei zu 70 %.'],
-['Der Lehrer lernt am meisten.','Erklär jemandem eine Idee aus dem Buch.'],
-['Wenn du aufgeben willst, mach weiter.','Bring heute etwas zu Ende, das du angefangen hast.'],
-['Weniger versprechen, als man liefert.','Übertriff heute eine Erwartung, ohne es vorher anzukündigen.'],
-['Sei du selbst – alle anderen sind schon vergeben.','Tu heute etwas, das nur du so machen würdest.'],
-['Der Weg ist das Ziel.','Schreib auf, wofür du heute dankbar bist.'],
-['Leiden kann uns entweder verbittern oder veredeln.','Was hat dich eine schwere Zeit gelehrt? Notier es.'],
-['Der Himmel auf Erden ist ein Zustand, kein Ort.','Mach heute eine kleine Reise ins Staunen – draußen, ohne Handy.'],
-['Das Morgen ist ein Bonus, kein Recht.','Sag heute einem Menschen, was er dir bedeutet.'],
-['Heute ist ein glorreicher Tag, und ich werde ihn auf hervorragende Weise verbringen.','Lies dein Manifest laut – frohe Weihnachten!']];
 
 const RE=[['mind','Mindset','Denkweise','#6a52b8'],['heart','Heartset','Gefühlslage','#e0557a'],['health','Healthset','Körper','#ff6a3d'],['soul','Soulset','Stille & Sinn','#2e9e6a']];
 const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -352,8 +292,8 @@ const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 const dateOf=n=>{const d=parse(S.start);d.setDate(d.getDate()+n-1);return d};
 const fmt=d=>WD[d.getDay()]+' '+d.getDate()+'.'+(d.getMonth()+1)+'.';
-const curDay=()=>S.start?Math.round((today()-parse(S.start))/864e5)+1:0;
-const open=n=>S.start&&n<=curDay();
+const curDay=()=>Math.round((today()-parse(S.start))/864e5)+1;
+const open=n=>n<=curDay();
 
 const d=n=>S.days[n]||(S.days[n]={c:[0,0,0,0,0,0,0,0],n:''});
 const pts=n=>{const x=S.days[n];if(!x)return 0;return x.c.reduce((a,v,i)=>a+(v?TASKS[i].xp:0),0)};
@@ -367,12 +307,11 @@ const BD=[
 ['Erster Sonnenaufgang','Tag 1 geschafft',()=>full(1)],
 ['Morgenroutine x3','3 Tage in Folge',()=>streak().best>=3],
 ['Woche der Zerstörung','Tag 1–7 geschafft',()=>[1,2,3,4,5,6,7].every(full)],
-['Wissenshungrig','10 Notizen geöffnet',()=>Object.keys(S.notes).length>=10],
+['Neugierig','10 Türchen geöffnet',()=>Object.keys(S.notes).length>=10],
 ['Unbequem','5× Bonus erledigt',()=>Object.values(S.days).filter(x=>x.c[7]).length>=5],
 ['Halbzeit','15 Tage geschafft',()=>cnt()>=15],
 ['21 Tage','21 Tage in Folge',()=>streak().best>=21],
 ['Alle vier Reiche','Jedes Reich über 50 %',()=>RE.every(r=>realm(r[0])>=.5)],
-['Adventsfreude','12 Türchen geöffnet',()=>Object.keys(S.adv).length>=12],
 ['Legende','Alle 30 Tage geschafft',()=>cnt()>=30]];
 const LV=[[0,'Schläfer'],[300,'Frühaufsteher'],[900,'Morgenkrieger'],[1600,'Meister der Stunde'],[2400,'Titan'],[2900,'Legende']];
 
@@ -385,29 +324,30 @@ function renderTop(){
  const p=xp/3000;$('sunG').style.transform='translateY('+(115-p*150)+'px)';
  $('clock').textContent=p>=1?'06:00':'05:'+String(Math.round(p*60)).padStart(2,'0');
 }
+const ORDER=[7,19,3,14,22,1,28,11,24,5,17,30,9,20,2,13,26,23,8,16,4,29,21,10,15,6,25,18,27,12];
+const WIDE=[24,13,6,30],TALL=[1,19,27];
 function renderQuest(){
- const started=!!S.start;$('startBox').hidden=started;$('questBox').hidden=!started;$('panelSec').hidden=!started;
- if(!started)return;
- const c=curDay();
+ const c=curDay(),pre=c<1;$('startBox').hidden=!pre;
+ if(pre){const w=1-c;$('cdT').textContent='Noch '+w+(w===1?' Tag':' Tage')+' bis zum Start'}
  if(c>30){$('todayT').textContent='Die 30 Tage sind vorbei';$('todayS').textContent='Weiter bis Tag 66 – die Routine bleibt.'}
+ else if(pre){$('todayT').textContent='Start am Fr 1.1.2027';$('todayS').textContent='Alle Türchen sind noch verschlossen.'}
  else{$('todayT').textContent='Heute ist Tag '+c+' von 30';$('todayS').textContent=M[c-1][0]}
- $('goToday').hidden=c>30;
- $('path').innerHTML=PH.map(ph=>{let h='',done=0,len=ph[1]-ph[0]+1;
-  for(let i=ph[0];i<=ph[1];i++){if(full(i))done++;const o=open(i),dt=dateOf(i);
-   const cl=[!o?'lock':'',i===c?'now':'',full(i)?'full':pts(i)>0?'part':(o&&i<c?'miss':''),S.sel===i?'sel':''].join(' ');
-   h+=`<button class="day ${cl}" data-d="${i}" aria-label="Tag ${i}, ${fmt(dt)}${o?'':', noch gesperrt'}"><b>${i}</b><small>${o?(full(i)?'✓':pts(i)?pts(i)+' P':i===c?'heute':'offen'):dt.getDate()+'.'+(dt.getMonth()+1)+'.'}</small></button>`}
-  return `<div class="week"><div class="wh"><h3>${ph[2]} · <em>${ph[3]}</em></h3><span>${ph[4]} · ${done}/${len} geschafft</span></div><div class="days">${h}</div></div>`}).join('');
+ $('goToday').hidden=pre||c>30;
+ $('path').innerHTML='<div class="cal"><h3>Dein 30-Tage-Kalender</h3><div class="doors">'+ORDER.map(i=>{const o=open(i),dt=dateOf(i),ph=PH.find(p=>i>=p[0]&&i<=p[1]),op=o&&S.notes[i];
+  const cl=[WIDE.includes(i)?'w':'',TALL.includes(i)?'t':'',!o?'lock':'',i===c?'now':'',full(i)?'full':op?'open':'',S.sel===i?'sel':''].join(' ');
+  return `<button class="day ${cl}" style="--w:${ph[5]}" data-d="${i}" aria-label="Türchen ${i}, ${fmt(dt)}${o?'':', noch verschlossen'}"><b>${i}</b><small>${full(i)?'geschafft':op?(pts(i)?pts(i)+' Punkte':'geöffnet'):o?(i===c?'heute öffnen':'öffnen'):dt.getDate()+'.'+(dt.getMonth()+1)+'.'}</small></button>`}).join('')+
+  '</div><div class="legend">'+PH.map(p=>`<span><i style="--w:${p[5]}"></i>${p[2]} · ${p[3]}</span>`).join('')+'</div></div>';
  renderPanel();
 }
 function renderPanel(){
  const n=S.sel,m=M[n-1],ph=PH.find(p=>n>=p[0]&&n<=p[1]),o=open(n);
  $('pTitle').textContent='Tag '+n+' · '+fmt(dateOf(n));$('pPhase').textContent=ph[2]+' · '+ph[3];
  $('pLocked').hidden=o;$('pBody').hidden=!o;
- if(!o){const w=n-curDay();$('pLocked').innerHTML=`<b>Noch ${w} ${w===1?'Tag':'Tage'} Geduld</b>Dieser Tag öffnet sich am ${fmt(dateOf(n))} Konzentrier dich auf heute.`;return}
+ if(!o){const w=n-curDay();$('pLocked').innerHTML=`<b>Türchen ${n} ist noch verschlossen</b>Es öffnet sich am ${fmt(dateOf(n))} – in ${w} ${w===1?'Tag':'Tagen'}.`;return}
  const x=d(n);
  $('mT').textContent=m[0];$('mD').textContent=m[1];$('mQ').textContent='„'+m[3]+'“';
  const nt=N[n-1];
- $('note').innerHTML=S.notes[n]?`<div class="in"><div class="k">Notiz des Tages</div><h3>${nt[0]}</h3><ul>${nt[1].map(t=>'<li>'+t+'</li>').join('')}</ul></div>`:`<button class="door" id="openNote">Notiz des Tages öffnen</button>`;
+ $('note').innerHTML=`<div class="in"><div class="k">Notiz des Tages</div><h3>${nt[0]}</h3><ul>${nt[1].map(t=>'<li>'+t+'</li>').join('')}</ul></div>`;
  let last='';$('tasks').innerHTML=TASKS.map((t,i)=>{const g=t.g!==last?`<div class="grp">${t.g}</div>`:'';last=t.g;
  return g+`<button class="task ${x.c[i]?'on':''}" data-t="${i}" aria-pressed="${!!x.c[i]}"><span class="box"></span><span class="t"><b>${t.b}</b><span>${t.s}</span></span><span class="xp">+${t.xp}</span></button>`}).join('');
  if(document.activeElement!==$('jr'))$('jr').value=x.n||'';
@@ -417,53 +357,31 @@ function renderLow(){
  $('realms').innerHTML=RE.map(r=>{const v=Math.round(realm(r[0])*100);return `<div class="realm" style="--c:${r[3]}"><div><b>${r[1]}</b><span>${r[2]} · ${v} %</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`}).join('');
  $('badges').innerHTML=BD.map(b=>{const g=b[2]();return `<div class="badge ${g?'got':''}"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="${g?'#ffb23d':'none'}" stroke="${g?'#ff6a3d':'currentColor'}" stroke-width="2"/>${g?'<path d="M9 15l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>':''}</svg><b>${b[0]}</b><span>${b[1]}</span></div>`}).join('');
 }
-const ORDER=[7,19,3,14,22,1,11,24,5,17,9,20,2,13,23,8,16,4,21,10,15,6,18,12];
-const WIDE=[24,13,6];
-let advSel=0;
-function advOpenable(k){const t=today();return t.getMonth()===11&&t.getDate()>=k}
-function renderAdv(){
- $('doors').innerHTML=ORDER.map((k,i)=>{const o=!!S.adv[k],ok=advOpenable(k);
-  return `<button class="dr ${WIDE.includes(k)?'w':''} ${i%3===1?'g':''} ${o?'open':ok?'ok':'lock'} ${advSel===k?'sel':''}" data-a="${k}" aria-label="Türchen ${k}${ok?'':', noch geschlossen'}">${k}</button>`}).join('');
- const c=$('advcard');
- if(!advSel){c.hidden=true;return}
- c.hidden=false;
- if(!advOpenable(advSel)){c.innerHTML=`<div class="k">Türchen ${advSel}</div><p>Dieses Türchen öffnet sich am ${advSel}. Dezember.</p>`;return}
- const a=ADV[advSel-1];c.innerHTML=`<div class="k">Türchen ${advSel} · ${advSel}. Dezember</div><blockquote>„${a[0]}“</blockquote><p><b>Impuls für heute:</b> ${a[1]}</p>`;
-}
-const all=()=>{renderTop();renderQuest();renderLow();renderAdv()};
+const all=()=>{renderTop();renderQuest();renderLow()};
 
 let DOC=null,tm=null;
 function save(soon){S.t=Date.now();try{localStorage.setItem('q5uc',JSON.stringify(S))}catch(e){}
  if(!DOC)return;clearTimeout(tm);tm=setTimeout(()=>{DOC.set({s:JSON.stringify(S)}).catch(()=>{})},soon?300:1500)}
 
-function setView(v){const q=v!=='a';$('vQ').hidden=!q;$('vA').hidden=q;$('tQ').setAttribute('aria-selected',q);$('tA').setAttribute('aria-selected',!q);
- if(location.hash!==(q?'':'#advent'))history.replaceState(null,'',q?location.pathname+location.search:'#advent')}
-$('tQ').onclick=()=>setView('q');$('tA').onclick=()=>setView('a');
-window.addEventListener('hashchange',()=>setView(location.hash==='#advent'?'a':'q'));
-
 document.addEventListener('click',e=>{
- const day=e.target.closest('.day');if(day){S.sel=+day.dataset.d;renderQuest();$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const day=e.target.closest('.day');if(day){const k=+day.dataset.d;S.sel=k;if(open(k)&&!S.notes[k]){S.notes[k]=1;save();renderLow()}renderQuest();$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
  const t=e.target.closest('.task');if(t){if(!open(S.sel))return;const x=d(S.sel),i=+t.dataset.t;x.c[i]=x.c[i]?0:1;renderTop();renderQuest();renderLow();save();return}
- if(e.target.closest('#openNote')){S.notes[S.sel]=1;renderPanel();renderLow();save();return}
- const dr=e.target.closest('.dr');if(dr){const k=+dr.dataset.a;advSel=k;if(advOpenable(k)&&!S.adv[k]){S.adv[k]=1;save();renderLow()}renderAdv();$('advcard').scrollIntoView({behavior:'smooth',block:'nearest'});return}
 });
-$('startBtn').onclick=()=>{S.start=ymd(today());S.sel=1;all();save(true)};
-$('goToday').onclick=()=>{S.sel=Math.min(curDay(),30);renderQuest();$('panel').scrollIntoView({behavior:'smooth',block:'start'})};
+$('goToday').onclick=()=>{const k=Math.min(curDay(),30);S.sel=k;if(!S.notes[k]){S.notes[k]=1;save();renderLow()}renderQuest();$('panel').scrollIntoView({behavior:'smooth',block:'start'})};
 $('prev').onclick=()=>{if(S.sel>1){S.sel--;renderQuest()}};
 $('next').onclick=()=>{if(S.sel<30){S.sel++;renderQuest()}};
 $('jr').addEventListener('input',e=>{d(S.sel).n=e.target.value;S.t=Date.now();try{localStorage.setItem('q5uc',JSON.stringify(S))}catch(x){}});
 $('jr').addEventListener('blur',()=>save(true));
 $('reset').onclick=()=>{$('confirm').hidden=false};
 $('no').onclick=()=>{$('confirm').hidden=true};
-$('yes').onclick=()=>{S={days:{},sel:1,adv:{},notes:{}};$('confirm').hidden=true;all();save(true)};
+$('yes').onclick=()=>{S={days:{},sel:1,notes:{},start:START};$('confirm').hidden=true;all();save(true)};
 
-if(S.start){const c=curDay();if(c>=1&&c<=30)S.sel=c}
-setView(location.hash==='#advent'?'a':'q');
+{const c=curDay();if(c>=1&&c<=30)S.sel=c}
 all();
 $('saveInfo').textContent=' Dein Fortschritt wird auf diesem Gerät gespeichert.';
 if(window.claude&&window.claude.use){Promise.all([window.claude.use('db'),window.claude.use('user')]).then(async([db,u])=>{
  if(!db||!u)return;const id=await u.id();if(!id)return;const doc=db.doc('data/users/'+id+'/quest');
- const snap=await doc.get();if(snap.exists){try{const R=JSON.parse(snap.data().s);if(R&&R.days&&(R.t||0)>(S.t||0)){S=R;S.adv=S.adv||{};S.notes=S.notes||{};try{localStorage.setItem('q5uc',JSON.stringify(S))}catch(e){}if(S.start){const c=curDay();if(c>=1&&c<=30)S.sel=c}all()}}catch(e){}}
+ const snap=await doc.get();if(snap.exists){try{const R=JSON.parse(snap.data().s);if(R&&R.days&&(R.t||0)>(S.t||0)){S=R;S.notes=S.notes||{};S.start=START;try{localStorage.setItem('q5uc',JSON.stringify(S))}catch(e){}{const c=curDay();if(c>=1&&c<=30)S.sel=c}all()}}catch(e){}}
  DOC=doc;$('saveInfo').textContent=' Dein Fortschritt wird auf diesem Gerät und in deinem Claude-Konto gespeichert – jeder Spieler hat seinen eigenen.';
  if((S.t||0)>0)save(true);
 }).catch(()=>{})}
