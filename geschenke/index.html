@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Geschenke-Roulette</title>
-<meta name="claude:search" content="Ein Weihnachtsspiel für 2 bis 8 Personen an einem Handy: Glücksrad drehen, Fragen übereinander beantworten und sich mit 2 von 3 richtigen Antworten das nächste Geschenk verdienen. Jeder wählt eine von 20 gezeichneten Figuren, und der Bildschirm nimmt deren Farbe an. Auch: Partyspiel, Paar-Quiz, Glücksrad, Wer kennt wen am besten.">
+<meta name="claude:search" content="Ein Weihnachtsspiel für 2 bis 9 Personen an einem Handy: Glücksrad drehen, Fragen übereinander beantworten und sich mit 2 von 3 richtigen Antworten das nächste Geschenk verdienen. Jeder wählt eine von 20 gezeichneten Figuren, und der Bildschirm nimmt deren Farbe an. Auch: Partyspiel, Paar-Quiz, Glücksrad, Wer kennt wen am besten.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#36538a">
@@ -254,7 +254,7 @@ app.addEventListener('click',ev=>{
  if(b.dataset.m)return go(()=>{const ok=b.dataset.m=='1',x=P[S.cur];S.marks.push(ok);x.asked++;if(ok)x.ok++;else x.wrong.push(S.q.id);S.q=null;S.scr=S.marks.length<3?'spin':S.marks.filter(Boolean).length>1?'win':'lose'});
  ({
  'n-':()=>P.length>2&&setup(()=>{P.pop();if(S.start>=P.length)S.start=0}),
- 'n+':()=>P.length<8&&setup(()=>P.push({name:'',av:[7,9,3,19,15,10,13,5,11].find(k=>!P.some(x=>x.av==k))})),
+ 'n+':()=>P.length<9&&setup(()=>P.push({name:'',av:[7,9,3,19,15,10,13,5,11].find(k=>!P.some(x=>x.av==k))})),
  'g-':()=>S.gifts>1&&setup(()=>S.gifts--),
  'g+':()=>S.gifts<20&&setup(()=>S.gifts++),
  play:()=>go(()=>{P.forEach(x=>Object.assign(x,{left:S.gifts,ok:0,asked:0,used:[],wrong:[]}));S.cur=S.start;S.marks=[];S.again=false;S.open=false;S.scr='pass'},false),
